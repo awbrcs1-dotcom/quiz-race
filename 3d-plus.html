@@ -543,8 +543,8 @@ function pvLoop(ts){if(!$('#prep').classList.contains('on'))return;
  if(Math.floor(pvT/3)!==pvChar)pvChar=Math.floor(pvT/3);
  const c=charIdx>=0?CHARS[charIdx]:CHARS[pvChar%CHARS.length];
  pv.fillStyle='rgba(0,0,0,.18)';ell(pv,480,laneY(1)+2,26,7);
- drawPet(pv,c,480,laneY(1)+4-Math.abs(Math.sin(pvT*8))*10,150);
- const c2=CHARS[(pvChar+5)%CHARS.length];pv.fillStyle='rgba(0,0,0,.18)';ell(pv,330,laneY(0)+2,20,6);drawPet(pv,c2,330,laneY(0)+4-Math.abs(Math.sin(pvT*8+2))*8,110);
+ drawPet(pv,c,480,laneY(1)+4-Math.abs(Math.sin(pvT*8))*10,150,true);
+ const c2=CHARS[(pvChar+5)%CHARS.length];pv.fillStyle='rgba(0,0,0,.18)';ell(pv,330,laneY(0)+2,20,6);drawPet(pv,c2,330,laneY(0)+4-Math.abs(Math.sin(pvT*8+2))*8,110,true);
  requestAnimationFrame(pvLoop)}
 
 /* modals */
@@ -1096,7 +1096,7 @@ $('#optQ').value=quality;$('#optQ').onchange=()=>{quality=$('#optQ').value;store
 window.MODELS=null;
 const PET_IMG={};
 function petImg(c){if(!PET_IMG[c.model]){const i=new Image();i.src='assets/pets/previews/animal-'+c.model+'.png';PET_IMG[c.model]=i}return PET_IMG[c.model]}
-function drawPet(g2,c,x,y,size){const i=petImg(c);g2.imageSmoothingEnabled=false;if(i.complete&&i.naturalWidth)g2.drawImage(i,x-size/2,y-size,size,size);g2.imageSmoothingEnabled=true}
+function drawPet(g2,c,x,y,size,flip){const i=petImg(c);g2.imageSmoothingEnabled=false;if(i.complete&&i.naturalWidth){if(flip){g2.save();g2.translate(x,0);g2.scale(-1,1);g2.drawImage(i,-size/2,y-size,size,size);g2.restore()}else g2.drawImage(i,x-size/2,y-size,size,size)}g2.imageSmoothingEnabled=true}
 function mdl(name,scale){const o=MODELS[name].scene.clone(true);o.scale.setScalar(scale||1);return o}
 function makeChar(c){
  const grp=new THREE.Group();const body=new THREE.Group();grp.add(body);
