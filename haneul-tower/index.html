@@ -609,7 +609,9 @@ $('endMenu').addEventListener('click',()=>{$('ovEnd').classList.add('hide');$('o
 /* ---------- boot ---------- */
 if(!ok3){$('loading').textContent='3D 그림 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'}
 else{
- ren=new THREE.WebGLRenderer({canvas:$('cv'),antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));
+ try{ren=new THREE.WebGLRenderer({canvas:$('cv'),antialias:true})}catch(e){try{ren=new THREE.WebGLRenderer({canvas:$('cv')})}catch(e2){ren=null}}
+ if(!ren){$('loading').textContent='이 기기(브라우저)에서는 3D 화면을 켤 수 없어요. 크롬이나 사파리 최신 버전으로 열어 주세요.'}else{
+ ren.setPixelRatio(Math.min(2,devicePixelRatio||1));
  cam=new THREE.PerspectiveCamera(55,1,.1,260);fit();addEventListener('resize',fit);
  const go=()=>{
   $('lvList').innerHTML=LV.map((l,i)=>`<button data-l="${i}"><span class="n" style="background:${l.c}">${i+1}</span><span><b>${l.name}</b><small>${l.d}</small></span></button>`).join('');
@@ -617,7 +619,7 @@ else{
   G={...build(0),t:0,P:{x:0,y:0,z:10,vx:0,vz:0,vy:0,face:0,anim:0,inv:0},pops:[],beans:[],solved:NQ,wing:0,camA:0,climb:-1};preview=true;
   requestAnimationFrame(t=>{last=t;loop(t)})};
  Promise.race([document.fonts?document.fonts.load('60px Jua'):Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).then(go,go);
-}
+}}
 }
 </script>
 </body>
